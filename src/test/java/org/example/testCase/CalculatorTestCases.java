@@ -19,4 +19,9 @@ public class CalculatorTestCases {
         assertThrows(IllegalArgumentException.class, () -> calculator.divide(10, 0));
     }
 
+    @Test
+    void testMultiplication() {
+        assertEquals(6, calculator.multiply(3, 2));
+    }
+
 }
