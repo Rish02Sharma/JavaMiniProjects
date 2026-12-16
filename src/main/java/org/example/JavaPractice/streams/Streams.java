@@ -63,6 +63,7 @@ public class Streams {
         section10_ParallelStreamsAndForkJoin();
         section11_Top12InterviewStreamProblems();
         section12_BestPracticesAndAntiPatterns();
+        practiceQuestion();
 
         System.out.println("\n===================================================================");
         System.out.println("               ALL STREAM API LESSONS COMPLETE!                    ");
@@ -730,5 +731,65 @@ public class Streams {
         System.out.println("\n-------------------------------------------------------------------");
         System.out.println(">>> " + title);
         System.out.println("-------------------------------------------------------------------");
+    }
+
+
+    private static void practiceQuestion() {
+        // QUESTION 1 :  Calculate Average of numbers
+        int[] arr = {1, 2, 3, 4, 5, 6};
+        List<Integer> list = List.of(1, 32, 4, 5 ,6 , 7, 8);
+//        int avg = (int) Arrays.stream(arr).average().getAsDouble();
+
+
+        // Calling Non static method from static reference
+//        double average = Arrays.stream(arr)
+//                .mapToDouble(Integer::doubleValue)
+//                .average()
+//                .orElse(0.0);
+
+        double avg = list.stream()
+                .mapToDouble(Integer::doubleValue)
+                .average()
+                .orElse(0.0);
+
+
+        // QUESTION 2: Convert string to uppercase
+
+        // This is wrong as Arrays.stream does not take char[] array as input
+//        String input = "Convert this string to uppercase";
+//
+//        String UCStr = Arrays.stream(input.toCharArray());
+
+        List < String > colors = Arrays.asList("RED", "grEEn", "white", "Orange", "pink");
+
+        List<String> ucstr = colors.stream().map(String::toUpperCase).collect(Collectors.toList());
+
+
+        // QUESTION 3: Write program to sum all the even and odd numbers and output in list
+
+        List<Integer> list2 = List.of(1, 32, 4, 5 ,6 , 7, 8);
+        Map<Boolean, Integer> sumMap = list2.stream()
+                .collect(Collectors.partitioningBy(
+                        v -> v % 2 == 0,
+                        Collectors.summingInt(Integer::intValue)
+                ));
+
+        // 2. Convert the map values into a List as requested
+        List<Integer> result = List.of(sumMap.get(true), sumMap.get(false));
+
+        int evenSum = list2.stream().filter(l -> l%2==0).mapToInt(Integer::intValue).sum();
+        int oDDSum = list2.stream().filter(l -> l%2==1).mapToInt(Integer::intValue).sum();
+
+        // QUESTION 4: Remove duplicates using streams
+        List<Integer> list3 = List.of(1, 4, 4, 5 ,6 , 7, 7);
+        List < Integer > distinctNumbers = list3.stream()
+                .distinct()
+                .collect(Collectors.toList());
+
+        list3.stream()
+                .collect(Collectors.groupingBy(l -> l))
+                .entrySet().stream()
+                .filter(e -> e.getValue().size()==1)
+                .map(Map.Entry::getKey).toList();
     }
 }
